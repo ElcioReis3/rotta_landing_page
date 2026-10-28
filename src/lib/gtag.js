@@ -1,11 +1,17 @@
-// Google Ads — tag global e disparo da conversão de download.
-// O ID de conversão é público por natureza (fica visível no HTML de qualquer
-// site que usa gtag). Não é segredo e não precisa ir para .env.
+// Disparo da conversão de download.
+//
+// A biblioteca gtag.js e os comandos `config` ficam no index.html — lá já
+// existe a tag do Google carregada para o Analytics (G-HX3K214004), com o
+// Ads (AW-18335636525) adicionado como segundo destino. Este módulo só
+// empurra eventos para o mesmo `window.dataLayer`, sem carregar nada.
+//
+// Os IDs são públicos por natureza (ficam visíveis no HTML de qualquer site
+// que usa gtag). Não são segredo e não precisam ir para .env.
 
 const ADS_ID = "AW-18335636525";
 const CONVERSION_LABEL = "uROHCI7Hmp8dEK24jqdE";
+const GA_ID = "G-HX3K214004";
 
-const SCRIPT_ID = "google-ads-gtag";
 const ONCE_KEY = "rc_download_conversion";
 
 export function gtag() {
@@ -13,25 +19,10 @@ export function gtag() {
   window.dataLayer.push(arguments);
 }
 
-// Injeta o gtag.js uma única vez. Os comandos enfileirados antes do script
-// carregar são processados assim que ele termina de baixar.
-export function initGoogleAds() {
-  if (typeof window === "undefined") return;
-  if (document.getElementById(SCRIPT_ID)) return;
-
-  const script = document.createElement("script");
-  script.id = SCRIPT_ID;
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`;
-  document.head.appendChild(script);
-
-  gtag("js", new Date());
-  gtag("config", ADS_ID);
-}
-
-// Conversão: clique em qualquer botão que leva à Google Play.
-// Trava por sessão para não contar duas vezes quando o visitante clica em
-// mais de um botão da mesma página.
+// Clique em qualquer botão que leva à Google Play.
+//
+// Trava por sessão: se o visitante clicar no botão do topo e no do rodapé,
+// conta uma vez só.
 export function trackAppDownload() {
   if (typeof window === "undefined") return;
 
@@ -42,7 +33,15 @@ export function trackAppDownload() {
     // Navegação privativa ou storage bloqueado: dispara mesmo assim.
   }
 
+  // Conversão do Google Ads.
   gtag("event", "conversion", {
     send_to: `${ADS_ID}/${CONVERSION_LABEL}`,
+  });
+
+  // Mesmo clique no GA4, com nome próprio. Separado de propósito: o evento
+  // acima vai só para o Ads por causa do `send_to`, então sem esta linha o
+  // número não apareceria nos relatórios do Analytics.
+  gtag("event", "clique_baixar_app", {
+    send_to: GA_ID,
   });
 }
