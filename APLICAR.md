@@ -1,87 +1,137 @@
-# APLICAR — Landing page atualizada com as funcionalidades novas
+# Aplicar: landing page atualizada, Élcio Serviços On e páginas legais
 
-4 arquivos: 1 novo (`Novidades.jsx`), 3 alterados. Nenhuma dependência
-nova (só ícones do `lucide-react`, que já é dependência do projeto).
+## O que muda
 
-**⚠️ Não consegui rodar `npm run build`** — este upload trouxe só a pasta
-`src/`, sem `package.json`/config na raiz. Fiz checagem manual de chaves,
-parênteses e tags JSX em todos os arquivos (todos batendo), mas recomendo
-rodar `npm run build` no seu ambiente antes de publicar.
+### Dados atualizados conforme o app e o painel
 
-## O que eu levantei no código do app (`libapp.zip`) antes de escrever
+- **Teste grátis:** de 15 para **30 dias** no Plano Pro, mais a promoção **+1 mês grátis ao bater 100 vendas pelo app** no teste (o PDV não conta).
+- **Preço do Plano Pro:** R$ 59,90 por mês, na página de distribuidores e na página do criador.
+- **Créditos:** explicados como são hoje: cada crédito vale um pedido, 3 pedidos grátis no cadastro, pacotes de pedidos e 1 pedido de emergência por mês.
+- **Pagamento na entrega** (Pix, dinheiro ou cartão), **entrega urgente**, **pedido agendado**, avaliações, verificação em duas etapas e o estoque que bloqueia venda sem saldo.
+- O topo deixou de prometer "15 até 30 minutos" e passou a destacar o pagamento na entrega.
+- "Como funciona" dizia "quatro passos" com três passos: corrigido.
+- O telefone do rodapé estava com um dígito a mais: corrigido para (99) 99645-2760.
 
-Conferi telas e modelos reais no Flutter, não fui só de memória:
+### Élcio Serviços On (igual ao Catálogos Online)
 
-- `in_app_navigation_screen.dart` — navegação dentro do app pro entregador
-- `loyalty_model.dart` — fidelidade com níveis (tier) por pontos
-- `referral_screen.dart` — indicação com recompensa
-- `product_variant.dart` — variações de produto (cor, tamanho)
-- `wholesale_config.dart` — modo atacado
-- `business_hours_screen.dart` — horário com sábado/domingo diferentes
-  (da sessão anterior)
-- Trial de 15 dias no Plano Pro (`register_admin_screen.dart` /
-  `subscription_plan_model.dart`, de sessões anteriores)
+- **Página Sobre o criador (`/sobre`):**
+  - Duas seções novas: **"O RottaCarga+ é um produto Élcio Serviços On"**, com botões para o WhatsApp e o site, e **"Cobranças e pagamentos"**.
+  - A seção de cobranças explica a fatura (`ELCIO SERVICOS ON`), as formas de pagamento, o teste grátis, o cancelamento, a proteção do cartão e um aviso contra golpes.
+  - O texto passou a dizer que você é **formado** no curso técnico.
+- **Rodapé:** "Desenvolvido por Élcio Serviços On", com link para o site e para a seção de cobranças.
+- **Página de distribuidores:** informa que a assinatura é cobrada em nome de Élcio Serviços On.
 
-## 1. Nova seção "Novidades" na home
+### Privacidade, Termos e LGPD
 
-**Novo arquivo:** `src/components/Novidades.jsx`
+- Três páginas novas no site, no mesmo visual da landing:
+  - `/termos`: Termos de Uso;
+  - `/privacidade`: Política de Privacidade;
+  - `/lgpd`: os seus direitos e como exercê-los.
+- Os endereços `/terms`, `/privacy-policy` e `/politica-de-privacidade` também levam às páginas certas.
+- O controlador dos dados aparece como **Élcio Reis (Élcio Serviços On), Caxias - MA**, sem CNPJ, porque ainda não há MEI.
+- **Aviso de cookies (LGPD):** na primeira visita, o visitante aceita ou recusa os cookies do Google Analytics e do Google Ads. Ele pode mudar a escolha pelo link **Preferências de cookies**, no rodapé.
 
-Seção dedicada logo depois de "Para quem é", com 3 colunas — Cliente,
-Entregador, Distribuidora — cada uma com 3 funcionalidades novas:
+### Desempenho
 
-- **Cliente:** fidelidade com níveis, indique e ganhe, produtos com variação
-- **Entregador:** navegação no app, rota com várias entregas, confirmação
-  por código
-- **Distribuidora:** 15 dias grátis no Plano Pro, modo atacado, horário
-  flexível de fim de semana
+- As fotos estavam muito pesadas e foram reduzidas, mantendo os mesmos nomes de arquivo:
 
-Termina com um link direto para a página de distribuidores.
+  | Arquivo              | Antes  | Depois |
+  | -------------------- | ------ | ------ |
+  | `senac-logo.png`     | 24 MB  | 216 KB |
+  | `foto-elcio.JPG`     | 2,8 MB | 157 KB |
+  | `foto-professor.png` | 1,9 MB | 293 KB |
 
-## 2. Trial de 15 dias — estava ausente da página de distribuidores
+  Isso deixa a página bem mais rápida, o que ajuda também na qualidade dos anúncios do Google Ads.
 
-**Arquivo:** `src/pages/Distribuidores.jsx`
+### Onde mudar os dados depois
 
-Essa é a lacuna mais importante que encontrei: o trial gratuito de 15 dias
-no Plano Pro — provavelmente o maior gancho de conversão pra atrair
-distribuidoras novas — não aparecia em **nenhum lugar** da página.
-Adicionei:
+O arquivo **`src/config/site.js`** concentra contato, promoção, preço, links do painel e a versão dos documentos legais. Por exemplo, se o master mudar os dias de teste, altere `diasTeste` ali, e o site inteiro acompanha.
 
-- Um selo destacado logo abaixo do título principal do hero: "Comece com
-  15 dias grátis no Plano Pro"
-- Um novo card de benefício com o mesmo destaque, agora em primeiro na
-  lista
-- Mais dois benefícios que também estavam faltando: modo atacado e
-  variações de produto
+## Arquivos
 
-## 3. Cards de perfil atualizados com o que existe de verdade hoje
+- **Novos:**
+  - `src/config/site.js`
+  - `src/components/CookieBanner.jsx`
+  - `src/pages/legal/LegalPage.jsx`
+  - `src/pages/legal/Termos.jsx`
+  - `src/pages/legal/Privacidade.jsx`
+  - `src/pages/legal/Lgpd.jsx`
+- **Alterados:**
+  - `src/App.jsx`
+  - em `src/components/`: `Navbar.jsx`, `Footer.jsx`, `Hero.jsx`, `Features.jsx`, `HowItWorks.jsx`, `Profiles.jsx`, `Novidades.jsx` e `AboutCTA.jsx`
+  - em `src/pages/`: `Sobre.jsx` e `Distribuidores.jsx`
+  - em `src/data/`: `faqs.jsx` e `steps.jsx`
+  - as três imagens da tabela acima, em `src/assets/img/`
 
-**Arquivo:** `src/components/Profiles.jsx`
+## Passos
 
-Os itens genéricos ("Rotas otimizadas", "Rastreamento em tempo real")
-viraram descrições específicas do que o app realmente tem agora:
-navegação dentro do app pro entregador, fidelidade/indicação pro cliente,
-15 dias grátis + atacado pra distribuidora.
+### 1. Copiar os arquivos
 
-## 4. `src/pages/Home.jsx`
+Extraia o zip na raiz do projeto da landing, substituindo os arquivos.
 
-Só o import e a inclusão de `<Novidades />` na composição da página,
-entre `<Profiles />` e `<ProductCategories />`.
+### 2. Consentimento de cookies no `index.html` (obrigatório)
 
-## Teste
+No `index.html`, cole o bloco abaixo **antes** da linha que carrega o `gtag.js` (`<script async src="https://www.googletagmanager.com/gtag/js?id=...">`):
 
-```bash
+```html
+<script>
+  // Consentimento padrão negado até o visitante aceitar (LGPD).
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    wait_for_update: 500,
+  });
+</script>
+```
+
+Se já existir um `function gtag(){...}` mais abaixo no arquivo, pode deixá-lo como está.
+
+Com isso, o Google só grava cookies depois do "Aceitar". O Google Ads continua estimando as conversões de quem recusar, pelo modo de consentimento.
+
+### 3. Testar no computador
+
+```powershell
 npm install
-npm run build
 npm run dev
 ```
 
-Confira a nova seção "Novidades" na home, o selo do trial na página de
-distribuidores, e os textos atualizados nos cards de "Para quem é".
+Confira:
 
-## Sugestão de commits
+1. O aviso de cookies aparece na primeira visita. Depois de aceitar ou recusar, ele some e volta pelo link **Preferências de cookies** do rodapé.
+2. As páginas `/termos`, `/privacidade` e `/lgpd` abrem com o topo escuro, e os links do rodapé funcionam.
+3. A página `/sobre` mostra as seções **Élcio Serviços On** e **Cobranças e pagamentos**.
+4. A página `/distribuidores` mostra os 30 dias, a faixa laranja da promoção das 100 vendas e o preço de R$ 59,90.
+5. Os botões de WhatsApp abrem a conversa com o número (99) 99645-2760.
 
+Depois, rode `npm run build`, que deve terminar sem erros.
+
+### 4. Commits
+
+```powershell
+git add src/config/site.js src/data/faqs.jsx src/data/steps.jsx src/components/Hero.jsx src/components/Features.jsx src/components/HowItWorks.jsx src/components/Profiles.jsx src/components/Novidades.jsx src/pages/Distribuidores.jsx
+git commit -m "feat(landing): atualizar dados conforme as novidades do app e do painel"
+
+git add src/pages/Sobre.jsx src/components/AboutCTA.jsx src/components/Footer.jsx
+git commit -m "feat(sobre): referenciar Elcio Servicos On e explicar as cobrancas"
+
+git add src/pages/legal src/components/CookieBanner.jsx src/components/Navbar.jsx src/App.jsx index.html
+git commit -m "feat(legal): adicionar termos, privacidade, lgpd e aviso de cookies"
+
+git add src/assets/img/senac-logo.png src/assets/img/foto-elcio.JPG src/assets/img/foto-professor.png
+git commit -m "perf(imagens): reduzir o peso das fotos da landing"
+
+git push
 ```
-feat: seção "Novidades" destacando funcionalidades recentes por perfil
-feat: destacar trial de 15 dias grátis na página de distribuidores
-content: atualizar cards de perfil com funcionalidades atuais do app
-```
+
+## Depois de publicar
+
+1. **Google Play Console:** se quiser, troque o link da Política de Privacidade do app para `https://SEU-DOMINIO/privacidade`. O link do painel (`/privacy-policy`) continua valendo.
+2. **Master no app:** confira se **Teste grátis** está com **30 dias** e com o bônus de **100 vendas** ligado, para bater com o site.
+3. **Stripe:** em **Configurações › Detalhes públicos da empresa**, deixe o nome comercial `Élcio Serviços On` e o descritor da fatura `ELCIO SERVICOS ON`, como no Catálogos Online. A página de cobranças informa esse nome.
+4. **Painel web:** as páginas legais do painel continuam lá. Se quiser o mesmo texto nos dois lugares, me peça para atualizar as páginas `/terms`, `/privacy-policy` e `/lgpd` do painel.
