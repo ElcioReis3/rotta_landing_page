@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { User, Bike, Building2, Check } from "lucide-react";
+import { PROMOCAO } from "@/config/site";
 
 const profiles = [
   {
@@ -7,9 +8,9 @@ const profiles = [
     title: "Para clientes",
     desc: "Peça o que for pesado ou volumoso sem sair de casa, acompanhe a entrega e pague do jeito mais fácil para você.",
     items: [
-      "Pedido em poucos toques, com preço sempre atualizado",
-      "Acompanhe o status da entrega em tempo real, direto no app",
-      "Programa de fidelidade e indicação com recompensas",
+      "Pedido em poucos toques, com pagamento na entrega",
+      "Entrega urgente ou pedido agendado para quando a loja abrir",
+      "Cupons, fidelidade com níveis e indique e ganhe",
     ],
   },
   {
@@ -18,7 +19,7 @@ const profiles = [
     desc: "Cada distribuidora tem sua própria equipe de entregadores, organizada dentro do app — sem frota externa ou autônomos avulsos.",
     items: [
       "Navegação por rota dentro do próprio app",
-      "Rota otimizada com múltiplas entregas por vez",
+      "Rota otimizada com várias entregas por vez",
       "Confirmação de entrega por código, direto no app",
     ],
   },
@@ -27,10 +28,10 @@ const profiles = [
     title: "Para distribuidoras",
     desc: "Um painel administrativo próprio, whitelabel, para gerenciar produtos, clientes, rotas, vendas de balcão e a sua equipe de entregadores.",
     items: [
-      "15 dias grátis no Plano Pro para começar",
+      `${PROMOCAO.diasTeste} dias grátis no Plano Pro e ${PROMOCAO.bonus} ao bater ${PROMOCAO.metaVendas} vendas no teste`,
       "PDV de balcão: venda presencial com baixa de estoque na hora",
       "Modo atacado com pedido mínimo e aprovação antes de fechar",
-      "Financeiro, relatórios e controle de estoque no mesmo painel",
+      "Estoque que bloqueia venda sem saldo, financeiro e relatórios",
     ],
   },
 ];

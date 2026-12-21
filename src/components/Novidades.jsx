@@ -1,7 +1,12 @@
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/router";
+import { PROMOCAO } from "@/config/site";
 import {
   Star,
+  Zap,
+  Gift,
+  BellRing,
+  ShieldCheck,
   Share2,
   Palette,
   Navigation,
@@ -11,7 +16,6 @@ import {
   Package2,
   CalendarClock,
   Store,
-  Wallet,
   User,
   Bike,
   Building2,
@@ -33,6 +37,16 @@ const grupos = [
         icon: Share2,
         title: "Indique e ganhe",
         desc: "Compartilhe seu código com amigos e ganhe créditos quando eles pedirem pela primeira vez.",
+      },
+      {
+        icon: Zap,
+        title: "Entrega urgente",
+        desc: "Nas distribuidoras que oferecem, o pedido urgente vai para o topo da fila com uma pequena taxa.",
+      },
+      {
+        icon: CalendarClock,
+        title: "Pedido agendado",
+        desc: "Loja fechada? Agende e o pedido entra assim que a distribuidora abrir.",
       },
       {
         icon: Palette,
@@ -69,6 +83,21 @@ const grupos = [
     color: "text-flame-500",
     items: [
       {
+        icon: Gift,
+        title: "Promoção de lançamento",
+        desc: `${PROMOCAO.diasTeste} dias grátis no Plano Pro e mais 1 mês grátis para quem bater ${PROMOCAO.metaVendas} vendas pelo app durante o teste.`,
+      },
+      {
+        icon: ShieldCheck,
+        title: "Estoque sem venda no negativo",
+        desc: "O sistema confere o saldo na hora do pedido e bloqueia a venda de produto sem estoque, no app e no balcão.",
+      },
+      {
+        icon: BellRing,
+        title: "Avisos em tempo real",
+        desc: "Novo pedido, pedido urgente e estoque baixo chegam na hora, no celular e no painel web.",
+      },
+      {
         icon: Store,
         title: "PDV de balcão",
         desc: "Registre a venda presencial no caixa: busca de produto, desconto, troco e comprovante, com baixa automática do estoque.",
@@ -77,16 +106,6 @@ const grupos = [
         icon: Package2,
         title: "Modo atacado com aprovação",
         desc: "Defina pedido mínimo por valor, volume ou variedade — e aprove, recuse ou faça contra-proposta antes de fechar.",
-      },
-      {
-        icon: Wallet,
-        title: "Financeiro integrado",
-        desc: "Entregas e vendas de balcão entram no mesmo caixa, separadas por forma de pagamento.",
-      },
-      {
-        icon: CalendarClock,
-        title: "Horário flexível",
-        desc: "Defina um horário diferente para sábado e domingo, incluindo fechar nesses dias.",
       },
     ],
   },
@@ -106,7 +125,7 @@ export default function Novidades() {
           </h2>
           <p className="mt-5 text-navy-900/65 leading-relaxed">
             As últimas atualizações trouxeram melhorias para os três lados
-            do app — veja o que mudou para você.
+            do app. Veja o que mudou para você.
           </p>
         </div>
 

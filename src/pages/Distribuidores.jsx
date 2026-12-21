@@ -18,16 +18,37 @@ import {
   Minus,
   Monitor,
   Sparkles,
+  Gift,
+  Trophy,
+  BellRing,
+  Zap,
+  Tag,
 } from "lucide-react";
+import { PAINEL, PLANO_PRO, PROMOCAO } from "@/config/site";
 
-const WEB_ADMIN_URL = "https://painel.rotta-carga-plus.com.br/login";
-const WEB_ADMIN_URL_REGISTER = "https://painel.rotta-carga-plus.com.br/register";
+const WEB_ADMIN_URL = PAINEL.login;
+const WEB_ADMIN_URL_REGISTER = PAINEL.cadastro;
 
 const beneficios = [
   {
     icon: Sparkles,
-    title: "15 dias grátis no Plano Pro",
+    title: `${PROMOCAO.diasTeste} dias grátis no Plano Pro`,
     desc: "Comece testando todos os recursos do plano completo, sem cartão de crédito e sem compromisso.",
+  },
+  {
+    icon: BellRing,
+    title: "Pedidos e avisos em tempo real",
+    desc: "Novo pedido, pedido urgente e estoque baixo chegam na hora, no celular e no painel web. Aceite, separe e despache sem perder nenhum.",
+  },
+  {
+    icon: Zap,
+    title: "Entrega urgente e pedidos agendados",
+    desc: "Ofereça entrega urgente com taxa e receba pedidos agendados enquanto a loja está fechada. Defina horários e pause as vendas com um toque.",
+  },
+  {
+    icon: Tag,
+    title: "Cupons, fidelidade e avaliações",
+    desc: "Crie cupons, recompense quem volta a comprar e acompanhe a nota da sua distribuidora.",
   },
   {
     icon: LayoutDashboard,
@@ -52,7 +73,7 @@ const beneficios = [
   {
     icon: Package,
     title: "Controle de estoque",
-    desc: "Saiba exatamente o que tem disponível, com alerta de estoque crítico — sem depender de planilha ou papel.",
+    desc: "Cheios, vazios e alerta de estoque crítico. O sistema confere o saldo na hora e não deixa vender produto sem estoque.",
   },
   {
     icon: Wallet,
@@ -64,14 +85,16 @@ const beneficios = [
     title: "Relatórios de vendas",
     desc: "Receita por período, pedidos por status e desempenho da operação — com exportação em CSV para abrir no Excel.",
   },
+
   {
     icon: Users,
-    title: "Clientes da sua região",
-    desc: "Apareça no app para quem já está perto de você, procurando exatamente o que você vende.",
+    title: "Base de clientes",
+    desc: "Histórico de compras e clientes recorrentes em um só lugar. Apareça no app para quem está perto de você.",
   },
 ];
 
 const planFeatures = [
+  { label: "Loja no aplicativo para clientes da região", basic: true, pro: true },
   { label: "Pedidos ilimitados", basic: true, pro: true },
   { label: "Gestão de produtos", basic: true, pro: true },
   { label: "Até 3 entregadores", basic: true, pro: false },
@@ -139,9 +162,13 @@ export default function Distribuidores() {
                 <Sparkles className="h-3.5 w-3.5 text-white" />
               </span>
               <span className="text-sm font-bold text-white">
-                Comece com 15 dias grátis no Plano Pro
+                Comece com {PROMOCAO.diasTeste} dias grátis no Plano Pro
               </span>
             </div>
+
+            <p className="mt-3 text-sm font-semibold text-flame-400">
+              Bateu {PROMOCAO.metaVendas} vendas pelo app durante o teste? Ganhe {PROMOCAO.bonus}.
+            </p>
 
             <p className="mt-6 text-white/60 text-lg leading-relaxed">
               Se você vende gás, água, ração, produtos de limpeza ou qualquer
@@ -169,9 +196,9 @@ export default function Distribuidores() {
             </div>
 
             <p className="mt-5 text-xs text-white/40">
-              O cadastro e o painel administrativo do RottaCarga+ funcionam pela
-              versão web, direto do navegador do computador ou celular
-              diretamente pelo aplicativo RottaCarga+
+              O cadastro e o painel administrativo funcionam pela versão web,
+              no navegador do computador ou do celular, e também pelo próprio
+              aplicativo RottaCarga+.
             </p>
           </div>
         </div>
@@ -188,7 +215,7 @@ export default function Distribuidores() {
               Tudo que sua distribuidora precisa, num painel só
             </h2>
             <p className="mt-5 text-navy-900/65 leading-relaxed">
-              Sem taxa de adesão, sem complicação — cadastre sua empresa,
+              Sem taxa de adesão e sem complicação: cadastre sua empresa,
               configure seus produtos e comece a receber pedidos.
             </p>
           </div>
@@ -215,6 +242,67 @@ export default function Distribuidores() {
         </div>
       </section>
 
+      {/* PROMOÇÃO DE LANÇAMENTO */}
+      <section className="py-20 md:py-24 bg-flame-500 relative overflow-hidden">
+        <div className="container relative">
+          <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-10 md:gap-14 items-center">
+            <div>
+              <Badge variant="light" className="mb-4">
+                <Gift className="h-3.5 w-3.5" />
+                Promoção de lançamento
+              </Badge>
+              <h2 className="font-display font-extrabold text-3xl md:text-5xl text-white text-balance leading-[1.08]">
+                {PROMOCAO.diasTeste} dias grátis no Plano Pro, e o teste pode
+                ficar ainda maior
+              </h2>
+              <p className="mt-5 text-white/90 text-lg leading-relaxed">
+                Durante o teste, faça {PROMOCAO.metaVendas} vendas pelo
+                aplicativo e ganhe {PROMOCAO.bonus}. Vale para empresas novas e
+                para as que já estão no período de teste.
+              </p>
+              <ul className="mt-6 space-y-2.5 text-sm text-white">
+                {[
+                  "Sem cartão de crédito para começar",
+                  "Contam os pedidos feitos pelos clientes no app (o PDV de balcão não entra)",
+                  "O mês extra é somado automaticamente ao fim do teste",
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 mt-0.5 shrink-0" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-3xl bg-navy-900 p-8 shadow-navy">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="h-11 w-11 rounded-xl bg-flame-500 flex items-center justify-center">
+                  <Trophy className="h-5 w-5 text-white" />
+                </span>
+                <p className="font-display font-bold text-white">
+                  Meta do período de teste
+                </p>
+              </div>
+              <div className="flex items-baseline justify-between text-white">
+                <span className="text-sm text-white/60">Vendas pelo app</span>
+                <span className="font-display font-extrabold text-4xl text-flame-500">
+                  {PROMOCAO.metaVendas}
+                </span>
+              </div>
+              <div className="mt-3 h-3 rounded-full bg-white/10 overflow-hidden">
+                <div className="h-full w-full rounded-full bg-gradient-to-r from-flame-500 to-flame-400" />
+              </div>
+              <p className="mt-6 font-display font-extrabold text-2xl text-white">
+                {PROMOCAO.bonus}
+              </p>
+              <p className="text-sm text-white/55 mt-1">
+                somado ao fim do teste no Plano Pro
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* PLANOS */}
       <section className="py-24 md:py-28 bg-navy-900 relative overflow-hidden">
         <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 h-80 w-[500px] rounded-full bg-flame-500/10 blur-3xl" />
@@ -225,11 +313,12 @@ export default function Distribuidores() {
               Planos
             </Badge>
             <h2 className="font-display font-extrabold text-3xl md:text-4xl text-white text-balance">
-              Comece no Básico, cresça para o Pro
+              Comece no Pro de graça, continue por {PLANO_PRO.precoMensal}
             </h2>
             <p className="mt-5 text-white/60 leading-relaxed">
-              Todo cadastro novo começa com 15 dias de Plano Pro liberado. Ao
-              final, você escolhe continuar no Pro ou seguir no Básico.
+              Todo cadastro novo começa com {PROMOCAO.diasTeste} dias de Plano Pro
+              liberado. Ao final, você escolhe continuar no Pro por{" "}
+              {PLANO_PRO.precoMensal} por mês ou seguir no Básico.
             </p>
           </div>
 
@@ -263,7 +352,8 @@ export default function Distribuidores() {
           </div>
 
           <p className="mt-6 text-center text-xs text-white/40">
-            Sem taxa de adesão. O plano é gerenciado dentro do próprio painel.
+            Sem taxa de adesão. A assinatura é feita e gerenciada pelo painel
+            web, com cobrança em nome de Élcio Serviços On.
           </p>
         </div>
       </section>

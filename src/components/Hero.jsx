@@ -35,7 +35,7 @@ export default function Hero() {
         <div className="animate-rise min-w-0">
           <Badge variant="light" className="mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-flame-500" />
-            Logística Big &amp; Bulky · Disponível para Android
+            Gás, água e itens pesados · Disponível para Android
           </Badge>
 
           <h1 className="font-display font-extrabold text-[2rem] sm:text-5xl lg:text-[3.4rem] leading-[1.1] text-white text-balance">
@@ -49,7 +49,8 @@ export default function Hero() {
           <p className="mt-6 text-lg text-white/65 max-w-md leading-relaxed">
             O RottaCarga+ conecta você às distribuidoras da sua região para
             entregar tudo o que é pesado, denso ou volumoso: gás, água, ração,
-            carvão e produtos de limpeza.
+            carvão e produtos de limpeza. Peça pelo celular, pague na entrega e
+            acompanhe cada etapa.
           </p>
 
           <div className="mt-9 flex flex-col sm:flex-row gap-4">
@@ -75,7 +76,7 @@ export default function Hero() {
             <div className="h-4 w-px bg-white/15" />
             <div className="flex items-center gap-1.5 text-sm font-semibold">
               <MapPin className="h-4 w-4 text-flame-500" />
-              Entrega rastreada
+              Acompanhe cada etapa
             </div>
           </div>
         </div>
@@ -97,10 +98,10 @@ export default function Hero() {
               </div>
               <div>
                 <p className="text-xs text-navy-900/50 font-semibold">
-                  Entregas de
+                  Pague na entrega
                 </p>
                 <p className="text-sm font-display font-bold text-navy-900">
-                  15 até 30 minutos
+                  Pix, dinheiro ou cartão
                 </p>
               </div>
             </div>

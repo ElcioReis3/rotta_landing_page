@@ -13,8 +13,8 @@ import {
   ShieldCheck,
   Tag,
   Bell,
-  PackageSearch,
-  Truck,
+  Zap,
+  CalendarClock,
   Package2,
 } from "lucide-react";
 
@@ -22,47 +22,47 @@ const features = [
   {
     icon: ShoppingCart,
     title: "Pedido em poucos toques",
-    desc: "Escolha o produto, a quantidade e a distribuidora mais próxima. Sem ligação, sem esforço físico, sem carregar peso.",
-  },
-  {
-    icon: MapPinned,
-    title: "Acompanhamento do status do pedido",
-    desc: "Veja o entregador da própria distribuidora se aproximar no mapa, do momento em que sai até a sua porta.",
+    desc: "Escolha a distribuidora, os produtos e a quantidade. Sem ligação, sem esforço físico, sem carregar peso.",
   },
   {
     icon: Wallet,
-    title: "Sistema de créditos",
-    desc: "Compre créditos uma vez e use em vários pedidos.",
+    title: "Pague na entrega",
+    desc: "Pix, dinheiro ou cartão, direto com a distribuidora. Você começa com 3 pedidos grátis e depois usa pacotes de pedidos.",
+  },
+  {
+    icon: MapPinned,
+    title: "Acompanhe cada etapa",
+    desc: "Pedido recebido, aceito, saiu para entrega e entregue: você vê tudo no app e, no fim, avalia a entrega.",
+  },
+  {
+    icon: Zap,
+    title: "Entrega urgente",
+    desc: "Precisa com pressa? Nas distribuidoras que oferecem, o pedido urgente vai para o topo da fila com uma pequena taxa.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Pedido agendado",
+    desc: "Com a loja fechada, você agenda o pedido e ele entra assim que a distribuidora abrir.",
   },
   {
     icon: Tag,
-    title: "Cupons e promoções",
-    desc: "Aplique cupons de desconto direto no pedido e aproveite ofertas das distribuidoras parceiras.",
+    title: "Cupons e fidelidade",
+    desc: "Aplique cupons de desconto, junte pontos a cada compra e suba de nível nas distribuidoras parceiras.",
   },
   {
     icon: Bell,
-    title: "Notificações de status",
-    desc: "Receba avisos a cada etapa: pedido aceito, a caminho e entregue.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Distribuidoras verificadas",
-    desc: "Cada distribuidora parceira tem seu próprio painel de gestão e sua própria equipe de entrega, sem frota externa.",
-  },
-  {
-    icon: PackageSearch,
-    title: "Catálogo big & bulky",
-    desc: "Água e gás, ração pesada, produtos de limpeza no atacado e itens de quintal — tudo organizado por categoria.",
-  },
-  {
-    icon: Truck,
-    title: "Sem depender do seu carro",
-    desc: "Chega de recusa de corrida por carga pesada ou suja. A entrega é feita por quem já é especialista em transportar volume.",
+    title: "Avisos em tempo real",
+    desc: "Receba notificações a cada mudança no pedido e nas promoções das distribuidoras.",
   },
   {
     icon: Package2,
     title: "Compra no atacado",
-    desc: "Comprou em volume? Distribuidoras com modo atacado liberam condição especial no mesmo pedido, sem precisar ligar para negociar.",
+    desc: "Comprou em volume? Distribuidoras com modo atacado liberam condição especial no mesmo pedido, com aprovação ou contraproposta.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Conta protegida",
+    desc: "Verificação em duas etapas, dados guardados no Google Cloud e controle total sobre eles, conforme a LGPD.",
   },
 ];
 
