@@ -21,7 +21,15 @@ import {
   Lightbulb,
   Users,
   CheckCircle2,
+  MessageCircle,
+  Globe,
+  Receipt,
+  AlertTriangle,
+  XCircle,
+  Wallet,
+  Sparkles,
 } from "lucide-react";
+import { CONTATO, DESENVOLVEDOR, PROMOCAO, PLANO_PRO, linkWhatsApp } from "@/config/site";
 import fotoElcio from "@/assets/img/foto-elcio.JPG";
 import fotoProfessor from "@/assets/img/foto-professor.png";
 import senacLogo from "@/assets/img/senac-logo.png";
@@ -69,7 +77,7 @@ const jornada = [
   {
     icon: Users,
     title: "O resultado",
-    desc: "Um produto funcional, que está sendo testado em dispositivos reais, pronto para ser usado por distribuidoras da região — e apresentado como projeto integrador do curso técnico.",
+    desc: "Um app publicado na Google Play, com painel web e pagamentos reais, apresentado como projeto integrador e hoje mantido por Élcio Serviços On para as distribuidoras da região.",
   },
 ];
 
@@ -141,10 +149,11 @@ export default function Sobre() {
                 Prazer, eu sou o Élcio Reis
               </h1>
               <p className="mt-6 text-white/60 text-lg leading-relaxed">
-                Sou aluno do curso Técnico em Informática para Internet do SENAC
+                Sou técnico em Informática para Internet formado pelo SENAC
                 Caxias e desenvolvedor do RottaCarga+, a plataforma que conecta
                 distribuidoras locais aos clientes que precisam de entregas
-                pesadas e volumosas.
+                pesadas e volumosas. Trabalho com a marca {DESENVOLVEDOR.marca},
+                que desenvolve e mantém o RottaCarga+.
               </p>
 
               <div className="mt-8 grid sm:grid-cols-3 gap-4">
@@ -154,7 +163,7 @@ export default function Sobre() {
                     value: "Técnico em Informática para Internet",
                   },
                   { label: "Instituição", value: "SENAC — Caxias/MA" },
-                  { label: "Projeto", value: "RottaCarga+ (integrador)" },
+                  { label: "Marca", value: DESENVOLVEDOR.marca },
                 ].map((c) => (
                   <div
                     key={c.label}
@@ -178,9 +187,13 @@ export default function Sobre() {
                   </Link>
                 </Button>
                 <Button size="lg" variant="light" asChild>
-                  <a href="mailto:7empresaelcio@gmail.com">
-                    <Mail className="h-5 w-5" />
-                    Falar comigo
+                  <a
+                    href={linkWhatsApp("Olá, Élcio! Vim pelo site do Rotta Carga+.")}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle className="h-5 w-5" />
+                    Falar no WhatsApp
                   </a>
                 </Button>
               </div>
@@ -266,11 +279,29 @@ export default function Sobre() {
                     Caxias — Maranhão, Brasil
                   </p>
                   <a
-                    href="mailto:7empresaelcio@gmail.com"
+                    href={`mailto:${CONTATO.email}`}
                     className="flex items-center gap-2.5 text-sm text-navy-900/70 hover:text-flame-600 transition-colors"
                   >
                     <Mail className="h-4 w-4 text-flame-500 shrink-0" />
-                    7empresaelcio@gmail.com
+                    {CONTATO.email}
+                  </a>
+                  <a
+                    href={linkWhatsApp()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2.5 text-sm text-navy-900/70 hover:text-flame-600 transition-colors"
+                  >
+                    <MessageCircle className="h-4 w-4 text-flame-500 shrink-0" />
+                    {CONTATO.whatsappExibicao}
+                  </a>
+                  <a
+                    href={DESENVOLVEDOR.site}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2.5 text-sm text-navy-900/70 hover:text-flame-600 transition-colors"
+                  >
+                    <Globe className="h-4 w-4 text-flame-500 shrink-0" />
+                    {DESENVOLVEDOR.siteExibicao}
                   </a>
                   <a
                     href="https://www.instagram.com/elcioreis_cx/"
@@ -503,6 +534,151 @@ export default function Sobre() {
         </div>
       </section>
 
+      {/* ÉLCIO SERVIÇOS ON */}
+      <section id="elcio-servicos-on" className="py-24 md:py-28 bg-navy-900 relative overflow-hidden">
+        <div className="absolute -top-20 right-0 h-80 w-80 rounded-full bg-flame-500/10 blur-3xl" />
+        <div className="container relative">
+          <div className="grid md:grid-cols-[0.9fr_1.1fr] gap-12 md:gap-16 items-center">
+            <div className="rounded-3xl bg-white/[0.05] border border-white/10 p-8 md:p-10 text-center">
+              <div className="mx-auto h-24 w-24 rounded-full bg-flame-500 flex items-center justify-center shadow-flame">
+                <span className="font-display font-extrabold text-3xl text-white">ÉS</span>
+              </div>
+              <p className="mt-6 font-display font-extrabold text-2xl text-white">
+                {DESENVOLVEDOR.marca}
+              </p>
+              <p className="text-sm text-white/55 mt-1">
+                {DESENVOLVEDOR.responsavel} · {CONTATO.cidade}
+              </p>
+              <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+                <Button size="sm" asChild>
+                  <a
+                    href={linkWhatsApp("Olá! Quero falar sobre o Rotta Carga+.")}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp
+                  </a>
+                </Button>
+                <Button size="sm" variant="light" asChild>
+                  <a href={DESENVOLVEDOR.site} target="_blank" rel="noreferrer">
+                    <Globe className="h-4 w-4" />
+                    Visitar o site
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            <div>
+              <Badge variant="light" className="mb-4">
+                Quem desenvolve
+              </Badge>
+              <h2 className="font-display font-extrabold text-3xl md:text-4xl text-white text-balance">
+                O RottaCarga+ é um produto {DESENVOLVEDOR.marca}
+              </h2>
+              <div className="mt-6 space-y-4 text-white/65 leading-relaxed">
+                <p>
+                  {DESENVOLVEDOR.marca} é a marca com que o Élcio desenvolve
+                  aplicativos, sites e sistemas sob medida em Caxias e região. É
+                  ela a responsável pelo RottaCarga+: desenvolvimento,
+                  manutenção, suporte às distribuidoras e cobrança das
+                  assinaturas.
+                </p>
+                <p>
+                  O atendimento é direto com quem constrói o sistema, sem
+                  intermediários. Os dados ficam no Google Cloud (Firebase) e os
+                  pagamentos com cartão são processados pelo Stripe, sem que o
+                  número do cartão passe pelos nossos servidores.
+                </p>
+              </div>
+              <a
+                href={DESENVOLVEDOR.site}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-flame-500 hover:text-flame-400 transition-colors"
+              >
+                Conheça os outros serviços em {DESENVOLVEDOR.siteExibicao}
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* COBRANÇAS E PAGAMENTOS */}
+      <section id="cobrancas" className="py-24 md:py-28 bg-white">
+        <div className="container">
+          <div className="max-w-2xl mx-auto text-center mb-14">
+            <Badge variant="flame" className="mb-4">
+              Cobranças e pagamentos
+            </Badge>
+            <h2 className="font-display font-extrabold text-3xl md:text-4xl text-navy-900 text-balance">
+              Tudo é cobrado em nome de {DESENVOLVEDOR.marca}
+            </h2>
+            <p className="mt-5 text-navy-900/65 leading-relaxed">
+              Assinaturas do Plano Pro, pacotes de pedidos e taxas de entrega
+              urgente são processados pelo Stripe e cobrados em nome de{" "}
+              {DESENVOLVEDOR.marca}.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Receipt,
+                title: "Como aparece na fatura",
+                desc: `Na fatura do cartão, a cobrança aparece como ${DESENVOLVEDOR.descritorFatura}. Você recebe o recibo por e-mail.`,
+              },
+              {
+                icon: Wallet,
+                title: "Formas de pagamento",
+                desc: "Cartão de crédito nas assinaturas, pelo checkout seguro do Stripe. Os produtos pedidos no app são pagos direto à distribuidora, na entrega.",
+              },
+              {
+                icon: Sparkles,
+                title: "Teste grátis",
+                desc: `Distribuidoras novas têm ${PROMOCAO.diasTeste} dias grátis no Plano Pro, sem cartão, e ${PROMOCAO.bonus} ao bater ${PROMOCAO.metaVendas} vendas pelo app no teste. Depois, ${PLANO_PRO.precoMensal} por mês.`,
+              },
+              {
+                icon: XCircle,
+                title: "Cancelamento",
+                desc: "Você cancela quando quiser pelo painel. O acesso ao Pro continua até o fim do período já pago, sem reembolso proporcional.",
+              },
+              {
+                icon: ShieldCheck,
+                title: "Dados protegidos",
+                desc: "O número do cartão fica só com o Stripe. Nós nunca vemos nem guardamos os dados completos do seu cartão.",
+              },
+              {
+                icon: AlertTriangle,
+                title: "Cuidado com golpes",
+                desc: "As cobranças são feitas só pelo painel ou pelo app. Nunca pedimos senha, código de verificação ou transferência por mensagem.",
+              },
+            ].map((c) => (
+              <div
+                key={c.title}
+                className="rounded-2xl border border-navy-900/8 bg-mist p-7"
+              >
+                <div className="h-11 w-11 rounded-xl bg-navy-900 flex items-center justify-center mb-5">
+                  <c.icon className="h-5 w-5 text-flame-500" />
+                </div>
+                <h3 className="font-display font-bold text-navy-900 mb-2">
+                  {c.title}
+                </h3>
+                <p className="text-sm text-navy-900/60 leading-relaxed">
+                  {c.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-8 text-center text-xs text-navy-900/45">
+            Dúvida sobre uma cobrança? Fale com {DESENVOLVEDOR.marca} pelo
+            WhatsApp {CONTATO.whatsappExibicao} ou pelo e-mail {CONTATO.email}.
+          </p>
+        </div>
+      </section>
+
       {/* CTA FINAL */}
       <section className="py-24 md:py-28 bg-mist">
         <div className="container">
@@ -528,8 +704,12 @@ export default function Sobre() {
                 asChild
                 className="w-full sm:w-auto"
               >
-                <a href="mailto:7empresaelcio@gmail.com">
-                  <Mail className="h-5 w-5" />
+                <a
+                  href={linkWhatsApp("Olá, Élcio! Quero conversar sobre o Rotta Carga+.")}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <MessageCircle className="h-5 w-5" />
                   Entrar em contato
                 </a>
               </Button>

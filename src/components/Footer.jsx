@@ -1,12 +1,37 @@
 import logoHorizontal from "@/assets/img/logo-horizontal.png";
-import { AtSign, Mail, Phone, UserRound, Building2 } from "lucide-react";
+import {
+  AtSign,
+  Mail,
+  Phone,
+  UserRound,
+  Building2,
+  ShieldCheck,
+} from "lucide-react";
 import { Link } from "@/router";
+import { CONTATO, DESENVOLVEDOR, linkWhatsApp } from "@/config/site";
+import { abrirPreferenciasCookies } from "@/components/CookieBanner";
+
+const navegacao = [
+  { label: "Como funciona", to: "/#como-funciona" },
+  { label: "Recursos", to: "/#recursos" },
+  { label: "Para quem é", to: "/#perfis" },
+  { label: "Categorias", to: "/#categorias" },
+  { label: "Dúvidas", to: "/#faq" },
+];
+
+const legais = [
+  { label: "Termos de Uso", to: "/termos" },
+  { label: "Política de Privacidade", to: "/privacidade" },
+  { label: "LGPD e seus direitos", to: "/lgpd" },
+];
+
+const linkClasse = "hover:text-flame-500 transition-colors";
 
 export default function Footer() {
   return (
     <footer className="bg-navy-950 pt-16 pb-8">
       <div className="container">
-        <div className="grid md:grid-cols-[1.4fr_1fr_1fr] gap-12 pb-12 border-b border-white/10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-12 pb-12 border-b border-white/10">
           <div>
             <img
               src={logoHorizontal}
@@ -25,50 +50,17 @@ export default function Footer() {
               Navegação
             </p>
             <ul className="space-y-3 text-sm text-white/60">
-              <li>
-                <Link
-                  to="/#como-funciona"
-                  className="hover:text-flame-500 transition-colors"
-                >
-                  Como funciona
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/#recursos"
-                  className="hover:text-flame-500 transition-colors"
-                >
-                  Recursos
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/#perfis"
-                  className="hover:text-flame-500 transition-colors"
-                >
-                  Para quem é
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/#categorias"
-                  className="hover:text-flame-500 transition-colors"
-                >
-                  Categorias
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/#faq"
-                  className="hover:text-flame-500 transition-colors"
-                >
-                  Dúvidas
-                </Link>
-              </li>
+              {navegacao.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className={linkClasse}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   to="/sobre"
-                  className="hover:text-flame-500 transition-colors inline-flex items-center gap-1.5"
+                  className={`${linkClasse} inline-flex items-center gap-1.5`}
                 >
                   <UserRound className="h-3.5 w-3.5" />
                   Sobre o criador
@@ -77,7 +69,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/distribuidores"
-                  className="hover:text-flame-500 transition-colors inline-flex items-center gap-1.5"
+                  className={`${linkClasse} inline-flex items-center gap-1.5`}
                 >
                   <Building2 className="h-3.5 w-3.5" />
                   Seja um distribuidor
@@ -88,38 +80,90 @@ export default function Footer() {
 
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-white/40 mb-4">
+              Privacidade
+            </p>
+            <ul className="space-y-3 text-sm text-white/60">
+              {legais.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className={linkClasse}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={abrirPreferenciasCookies}
+                  className={`${linkClasse} text-left`}
+                >
+                  Preferências de cookies
+                </button>
+              </li>
+            </ul>
+            <p className="mt-5 inline-flex items-center gap-2 text-xs text-white/45">
+              <ShieldCheck className="h-4 w-4 text-flame-500 shrink-0" />
+              Em conformidade com a LGPD
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-white/40 mb-4">
               Contato
             </p>
             <ul className="space-y-3 text-sm text-white/60">
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-flame-500" />
-                7empresaelcio@gmail.com
+              <li>
+                <a
+                  href={`mailto:${CONTATO.email}`}
+                  className={`${linkClasse} flex items-center gap-2 break-all`}
+                >
+                  <Mail className="h-4 w-4 text-flame-500 shrink-0" />
+                  {CONTATO.email}
+                </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-flame-500" />
-                (99) 999645-2760
+              <li>
+                <a
+                  href={linkWhatsApp()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${linkClasse} flex items-center gap-2`}
+                >
+                  <Phone className="h-4 w-4 text-flame-500 shrink-0" />
+                  {CONTATO.whatsappExibicao}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTATO.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${linkClasse} flex items-center gap-2`}
+                >
+                  <AtSign className="h-4 w-4 text-flame-500 shrink-0" />
+                  {CONTATO.instagramUsuario}
+                </a>
               </li>
             </ul>
-            <div className="flex items-center gap-3 mt-5">
-              <a
-                href="https://www.instagram.com/elcioreis_cx/"
-                target="_blank"
-                aria-label="Instagram"
-                className="h-9 w-9 rounded-full bg-white/5 hover:bg-flame-500 transition-colors flex items-center justify-center"
-              >
-                <AtSign className="h-4 w-4 text-white" />
-              </a>
-              <p className="text-white text-sm">Instagram</p>
-            </div>
           </div>
         </div>
 
         <p className="pt-8 text-center text-xs text-white/70">
           Desenvolvido por{" "}
-          <a href="https://www.elcioserviçoson.com.br">ÉlcioServiçosOn</a>
+          <a
+            href={DESENVOLVEDOR.site}
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-flame-500 hover:text-flame-400 transition-colors"
+          >
+            {DESENVOLVEDOR.marca}
+          </a>
+          {" · "}
+          <Link to="/sobre#cobrancas" className={linkClasse}>
+            Cobranças em nome de {DESENVOLVEDOR.marca}
+          </Link>
         </p>
         <p className="pt-4 text-center text-xs text-white/30">
-          © {new Date().getFullYear()} RottaCarga+. Todos os direitos
+          © {new Date().getFullYear()} RottaCarga+ · {DESENVOLVEDOR.responsavel}{" "}
+          ({DESENVOLVEDOR.marca}), {CONTATO.cidade}. Todos os direitos
           reservados.
         </p>
       </div>

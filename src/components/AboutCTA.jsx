@@ -1,7 +1,8 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/router";
-import { ArrowRight, GraduationCap, Code2, MapPin } from "lucide-react";
+import { ArrowRight, GraduationCap, Code2, MapPin, BadgeCheck } from "lucide-react";
+import { DESENVOLVEDOR } from "@/config/site";
 import fotoElcio from "@/assets/img/foto-elcio.JPG";
 
 export default function AboutCTA() {
@@ -21,7 +22,7 @@ export default function AboutCTA() {
                 Élcio Reis
               </p>
               <p className="text-[11px] text-white/55 mt-1 leading-snug">
-                Desenvolvedor e criador do RottaCarga+
+                Criador do RottaCarga+ · {DESENVOLVEDOR.marca}
               </p>
             </div>
           </div>
@@ -36,8 +37,10 @@ export default function AboutCTA() {
             <p className="mt-5 text-navy-900/65 leading-relaxed">
               O RottaCarga+ não nasceu em uma grande empresa: nasceu em sala de
               aula, como projeto integrador do curso Técnico em Informática para
-              Internet do SENAC Caxias — e virou uma plataforma completa, com
-              app, pagamentos, painel administrativo e entregas de verdade.
+              Internet do SENAC Caxias, e virou uma plataforma completa, com
+              app, pagamentos, painel administrativo e entregas de verdade. Hoje
+              é mantido por {DESENVOLVEDOR.marca}, a marca de desenvolvimento de
+              sistemas do Élcio.
             </p>
 
             <ul className="mt-7 space-y-3.5">
@@ -53,6 +56,10 @@ export default function AboutCTA() {
                 {
                   icon: MapPin,
                   text: "Desenvolvido em Caxias, Maranhão, para a realidade local",
+                },
+                {
+                  icon: BadgeCheck,
+                  text: `Suporte e cobranças em nome de ${DESENVOLVEDOR.marca}`,
                 },
               ].map((i) => (
                 <li key={i.text} className="flex items-start gap-3">
