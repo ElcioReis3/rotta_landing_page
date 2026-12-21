@@ -15,12 +15,21 @@ const links = [
 // Páginas internas com hero em fundo escuro — o header precisa ficar claro
 // sobre elas enquanto não houver scroll, senão o texto branco do hero some
 // contra o fundo branco do header.
-const darkHeroPages = ["/sobre", "/distribuidores"];
+const darkHeroPages = [
+  "/sobre",
+  "/distribuidores",
+  "/termos",
+  "/privacidade",
+  "/lgpd",
+  "/terms",
+  "/privacy-policy",
+  "/politica-de-privacidade",
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const path = usePath();
+  const path = usePath().replace(/\/+$/, "") || "/";
   const isDarkHero = darkHeroPages.includes(path);
 
   useEffect(() => {
