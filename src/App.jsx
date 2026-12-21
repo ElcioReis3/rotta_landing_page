@@ -9,20 +9,13 @@ import Termos from "@/pages/legal/Termos";
 import Privacidade from "@/pages/legal/Privacidade";
 import Lgpd from "@/pages/legal/Lgpd";
 import { usePath } from "@/router";
+import { SEO } from "@/config/seo";
 
 // Endereços em inglês usados pelo painel e pelo app levam às mesmas páginas.
 const aliases = {
   "/terms": "/termos",
   "/privacy-policy": "/privacidade",
   "/politica-de-privacidade": "/privacidade",
-};
-
-const titles = {
-  "/sobre": "Quem está por trás do RottaCarga+ | Élcio Serviços On",
-  "/distribuidores": "Seja um distribuidor | RottaCarga+",
-  "/termos": "Termos de Uso | RottaCarga+",
-  "/privacidade": "Política de Privacidade | RottaCarga+",
-  "/lgpd": "LGPD e seus direitos | RottaCarga+",
 };
 
 const pages = {
@@ -38,7 +31,7 @@ export default function App() {
   const path = aliases[raw] ?? raw;
 
   useEffect(() => {
-    document.title = titles[path] ?? "RottaCarga+ | Nós levamos o peso por você";
+    document.title = (SEO[path] ?? SEO["/"]).title;
   }, [path]);
 
   return (

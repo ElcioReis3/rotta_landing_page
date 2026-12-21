@@ -1,4 +1,4 @@
-import { Smartphone, Route, PackageCheck, Wallet2 } from "lucide-react";
+import { Smartphone, Route, PackageCheck } from "lucide-react";
 
 export const Steps = [
   {

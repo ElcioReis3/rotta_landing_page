@@ -30,8 +30,16 @@ export function scrollToId(id) {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// Caminho usado na geração do HTML estático (build), onde não há navegador.
+let caminhoServidor = "/";
+export function definirCaminhoServidor(caminho) {
+  caminhoServidor = caminho;
+}
+
 export function usePath() {
-  const [path, setPath] = useState(window.location.pathname);
+  const [path, setPath] = useState(() =>
+    typeof window === "undefined" ? caminhoServidor : window.location.pathname
+  );
 
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname);
