@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import logoHorizontal from "@/assets/img/logo-horizontal.png";
-import { Menu, X, Download, UserRound, Building2 } from "lucide-react";
+import { Menu, X, Download, UserRound, Building2, ShoppingCart } from "lucide-react";
+import PedirPeloSiteButton from "@/components/PedirPeloSiteButton";
 import { Link, usePath } from "@/router";
 
 const links = [
@@ -16,6 +17,7 @@ const links = [
 // sobre elas enquanto não houver scroll, senão o texto branco do hero some
 // contra o fundo branco do header.
 const darkHeroPages = [
+  "/",
   "/sobre",
   "/distribuidores",
   "/termos",
@@ -102,7 +104,19 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-2">
+          <PedirPeloSiteButton
+            size="sm"
+            variant="outline"
+            className={
+              !solid && isDarkHero
+                ? "border-white/30 text-white hover:bg-white/5 hover:border-white/50"
+                : ""
+            }
+          >
+            <ShoppingCart className="h-4 w-4" />
+            Fazer pedido
+          </PedirPeloSiteButton>
           <Button size="sm" asChild>
             <Link to="/#download">
               <Download className="h-4 w-4" />
@@ -148,6 +162,10 @@ export default function Navbar() {
             <Building2 className="h-4 w-4" />
             Seja um distribuidor
           </Link>
+          <PedirPeloSiteButton size="sm" variant="outline" className="w-full">
+            <ShoppingCart className="h-4 w-4" />
+            Quero fazer um pedido
+          </PedirPeloSiteButton>
           <Button size="sm" asChild className="w-full">
             <Link to="/#download" onClick={() => setOpen(false)}>
               <Download className="h-4 w-4" />

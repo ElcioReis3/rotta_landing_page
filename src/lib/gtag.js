@@ -45,3 +45,9 @@ export function trackAppDownload() {
     send_to: GA_ID,
   });
 }
+
+// Clique em "Quero fazer um pedido" (pedido pelo site, sem o app).
+export function trackWebOrderClick() {
+  if (typeof window === "undefined") return;
+  gtag("event", "pedido_web_clique", { send_to: GA_ID });
+}

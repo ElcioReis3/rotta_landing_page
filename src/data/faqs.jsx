@@ -1,4 +1,4 @@
-import { PROMOCAO, PLANO_PRO } from "@/config/site";
+import { PROMOCAO, PLANO_PRO, PAINEL } from "@/config/site";
 
 export const ListFaqs = [
   {
@@ -22,8 +22,12 @@ export const ListFaqs = [
     a: "Sim. O app mostra as distribuidoras disponíveis na sua região, com avaliação e tempo estimado de entrega, para você escolher a melhor opção.",
   },
   {
+    q: "Posso fazer um pedido sem baixar o app?",
+    a: `Sim. Pelo site ${PAINEL.pedir.replace("https://", "")} você cria a conta, escolhe a cidade, a distribuidora e os produtos, informa o endereço e paga na entrega, direto no navegador do celular ou do computador. A conta é a mesma do app, com os mesmos 3 pedidos grátis.`,
+  },
+  {
     q: "O RottaCarga+ funciona em qual sistema?",
-    a: "O app está publicado na Google Play para Android 8.0 ou superior, com instalação e atualizações pela própria loja. As distribuidoras também usam o painel web, direto no navegador. A versão para iPhone está em desenvolvimento.",
+    a: "O app está publicado na Google Play para Android 8.0 ou superior, com instalação e atualizações pela própria loja. As distribuidoras também usam o painel web, direto no navegador. A versão para iPhone está em desenvolvimento; enquanto isso, quem usa iPhone pode pedir pelo site.",
   },
   {
     q: "Como sou avisado sobre o meu pedido?",

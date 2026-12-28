@@ -1,4 +1,5 @@
 import PlayStoreButton from "@/components/PlayStoreButton";
+import PedirPeloSiteButton from "@/components/PedirPeloSiteButton";
 import {
   Download,
   Smartphone,
@@ -8,6 +9,7 @@ import {
   Monitor,
   Sparkles,
   Clock,
+  ShoppingCart,
 } from "lucide-react";
 import appIconDark from "@/assets/img/app-icon-dark.png";
 
@@ -67,10 +69,18 @@ export default function DownloadCTA() {
               <Download className="h-5 w-5" />
               Baixar na Google Play
             </PlayStoreButton>
+            <PedirPeloSiteButton
+              size="lg"
+              variant="outline"
+              className="w-full sm:w-auto text-base h-16 px-8 border-white/30 text-white hover:bg-white/5 hover:border-white/50"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              Pedir pelo site
+            </PedirPeloSiteButton>
           </div>
           <p className="mt-4 text-xs text-white/40">
-            Gratuito · Android 8.0 ou superior · Atualizações automáticas pela
-            loja
+            App gratuito para Android 8.0 ou superior · Sem celular Android?
+            Peça pelo site, no navegador.
           </p>
 
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">

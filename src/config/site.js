@@ -39,6 +39,8 @@ export const PLANO_PRO = {
 export const PAINEL = {
   login: "https://painel.rotta-carga-plus.com.br/login",
   cadastro: "https://painel.rotta-carga-plus.com.br/register",
+  // Página em que o cliente faz o pedido pelo navegador, sem o app.
+  pedir: "https://painel.rotta-carga-plus.com.br/pedir",
   exibicao: "painel.rotta-carga-plus.com.br",
 };
 

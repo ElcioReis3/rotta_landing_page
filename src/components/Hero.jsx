@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PlayStoreButton from "@/components/PlayStoreButton";
-import { Download, ShieldCheck, MapPin } from "lucide-react";
+import PedirPeloSiteButton from "@/components/PedirPeloSiteButton";
+import { Download, ShieldCheck, MapPin, ShoppingCart } from "lucide-react";
 import appIconDark from "@/assets/img/app-icon-dark.png";
 
 export default function Hero() {
@@ -58,15 +58,21 @@ export default function Hero() {
               <Download className="h-5 w-5" />
               Baixar o app agora
             </PlayStoreButton>
-            <Button
+            <PedirPeloSiteButton
               size="lg"
               variant="outline"
-              className="w-full sm:w-auto border-white/20 text-white hover:bg-white/5 hover:border-white/40"
-              asChild
+              className="w-full sm:w-auto border-white/30 text-white hover:bg-white/5 hover:border-white/50"
             >
-              <a href="#como-funciona">Ver como funciona</a>
-            </Button>
+              <ShoppingCart className="h-5 w-5" />
+              Quero fazer um pedido
+            </PedirPeloSiteButton>
           </div>
+          <p className="mt-3 text-sm text-white/55">
+            Sem baixar nada: peça pelo site e pague na entrega.{" "}
+            <a href="#como-funciona" className="font-semibold text-white/80 underline underline-offset-2 hover:text-flame-400">
+              Ver como funciona
+            </a>
+          </p>
 
           <div className="mt-10 flex items-center gap-6 text-white/70">
             <div className="flex items-center gap-1.5 text-sm font-semibold">
